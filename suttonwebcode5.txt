@@ -1,0 +1,338 @@
+'use client';
+
+import { useState } from 'react';
+
+export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <div className="app-wrapper">
+      {/* Header */}
+      <header id="site-header" className="w-full bg-black/90 text-white shadow-lg sticky top-0 z-50" role="banner">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+          {/* Logo / Title */}
+          <div className="flex items-center gap-3">
+            <div id="logo-mark" className="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500/10 border border-amber-500/60" aria-hidden="true">
+              <span className="text-2xl text-amber-400">✟</span>
+            </div>
+            <div className="leading-tight">
+              <span id="church-name" className="block text-lg font-semibold tracking-[0.18em]">ST JOHN</span>
+              <span id="denomination" className="block text-xs font-normal tracking-[0.35em] text-amber-300/90">ANGLICAN CHURCH SUTTON</span>
+            </div>
+          </div>
+
+          {/* Desktop Navigation */}
+          <nav id="desktop-nav" className="hidden md:flex items-center space-x-6" aria-label="Primary navigation">
+            <a href="#home" className="text-xs tracking-[0.25em] hover:text-amber-400 transition-colors duration-200">HOME</a>
+            <a href="#about" className="text-xs tracking-[0.25em] hover:text-amber-400 transition-colors duration-200">ABOUT</a>
+            <a href="#join" className="text-xs tracking-[0.25em] hover:text-amber-400 transition-colors duration-200">JOIN US</a>
+            <a href="#events" className="text-xs tracking-[0.25em] hover:text-amber-400 transition-colors duration-200">EVENTS</a>
+            <a href="#ministries" className="text-xs tracking-[0.25em] hover:text-amber-400 transition-colors duration-200">MINISTRIES</a>
+            <a href="#worship" className="text-xs tracking-[0.25em] hover:text-amber-400 transition-colors duration-200">WORSHIP</a>
+            <a href="#give" className="text-xs tracking-[0.25em] hover:text-amber-400 transition-colors duration-200">GIVE</a>
+            <a href="#contact" className="text-xs tracking-[0.25em] hover:text-amber-400 transition-colors duration-200">CONTACT</a>
+          </nav>
+
+          {/* Mobile Menu Button */}
+          <button
+            id="menu-toggle"
+            className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-gray-200 hover:text-amber-400 hover:bg-white/5 transition-colors duration-200"
+            type="button"
+            aria-label="Open main menu"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={mobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+            </svg>
+          </button>
+        </div>
+
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <nav id="mobile-nav" className="md:hidden max-w-6xl mx-auto px-4 pb-3 space-y-1" aria-label="Mobile primary navigation">
+            <a href="#home" className="block py-2 text-sm tracking-[0.25em] text-gray-100 hover:text-amber-300 border-b border-white/5" onClick={() => setMobileMenuOpen(false)}>HOME</a>
+            <a href="#about" className="block py-2 text-sm tracking-[0.25em] text-gray-100 hover:text-amber-300 border-b border-white/5" onClick={() => setMobileMenuOpen(false)}>ABOUT</a>
+            <a href="#join" className="block py-2 text-sm tracking-[0.25em] text-gray-100 hover:text-amber-300 border-b border-white/5" onClick={() => setMobileMenuOpen(false)}>JOIN US</a>
+            <a href="#events" className="block py-2 text-sm tracking-[0.25em] text-gray-100 hover:text-amber-300 border-b border-white/5" onClick={() => setMobileMenuOpen(false)}>EVENTS</a>
+            <a href="#ministries" className="block py-2 text-sm tracking-[0.25em] text-gray-100 hover:text-amber-300 border-b border-white/5" onClick={() => setMobileMenuOpen(false)}>MINISTRIES</a>
+            <a href="#worship" className="block py-2 text-sm tracking-[0.25em] text-gray-100 hover:text-amber-300 border-b border-white/5" onClick={() => setMobileMenuOpen(false)}>WORSHIP</a>
+            <a href="#give" className="block py-2 text-sm tracking-[0.25em] text-gray-100 hover:text-amber-300 border-b border-white/5" onClick={() => setMobileMenuOpen(false)}>GIVE</a>
+            <a href="#contact" className="block py-2 text-sm tracking-[0.25em] text-gray-100 hover:text-amber-300" onClick={() => setMobileMenuOpen(false)}>CONTACT</a>
+          </nav>
+        )}
+      </header>
+
+      {/* Main Content */}
+      <main>
+        {/* Home Section */}
+        <section id="home" className="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
+          {/* Church Background Image */}
+          <div className="absolute inset-0 bg-gradient-to-b from-amber-100 via-amber-200 to-amber-300" />
+
+          {/* Dark overlay */}
+          <div className="absolute inset-0 from-black/60 via-black/40 to-black/70 bg-[#f9762f]" />
+
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <div className="mb-8">
+              <span className="text-6xl text-amber-400">✟</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">Welcome to St John Anglican Church Sutton</h1>
+            <p className="text-xl md:text-2xl text-gray-300 mb-8">A community of faith, hope, and love</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="#join" className="px-8 py-3 bg-amber-500 text-black font-semibold rounded-lg hover:bg-amber-400 transition-colors">Plan Your Visit</a>
+              <a href="#worship" className="px-8 py-3 bg-white/10 text-white font-semibold rounded-lg hover:bg-white/20 transition-colors border border-white/20">Service Times</a>
+            </div>
+          </div>
+        </section>
+
+        {/* About Section */}
+        <section id="about" className="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
+          {/* Stained Glass Window Background */}
+          <div className="absolute inset-0 bg-gradient-to-b from-blue-200 via-purple-200 to-amber-200" />
+
+          {/* Light overlay */}
+          <div className="absolute inset-0 bg-[#e6b7b7]" />
+
+          <div className="max-w-5xl mx-auto relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8 text-center">About Our Church</h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="bg-white/80 p-8 rounded-lg border border-amber-200 shadow-lg">
+                <h3 className="text-2xl font-semibold text-amber-700 mb-4">Our Mission</h3>
+                <p className="text-gray-700 leading-relaxed">To glorify God by making disciples of Jesus Christ who love God, love others, and serve the world through the power of the Holy Spirit.</p>
+              </div>
+              <div className="bg-white/80 p-8 rounded-lg border border-amber-200 shadow-lg">
+                <h3 className="text-2xl font-semibold text-amber-700 mb-4">Our Vision</h3>
+                <p className="text-gray-700 leading-relaxed">A vibrant community of believers where everyone can encounter Christ, grow in faith, and discover their purpose in God's kingdom.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Join Us Section */}
+        <section id="join" className="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
+          {/* Church Pews Interior */}
+          <div className="absolute inset-0 bg-gradient-to-b from-amber-50 via-amber-100 to-white" />
+
+          {/* Light overlay */}
+          <div className="absolute inset-0 bg-[#f480df]" />
+
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">Join Us This Sunday</h2>
+            <p className="text-xl text-gray-800 mb-12">We'd love to welcome you to our church family. Here's what to expect when you visit.</p>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="bg-white/80 p-6 rounded-lg border border-amber-300 shadow-lg">
+                <div className="text-4xl mb-4">🚗</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">Parking</h3>
+                <p className="text-gray-700">Free parking available in our lot</p>
+              </div>
+              <div className="bg-white/80 p-6 rounded-lg border border-amber-300 shadow-lg">
+                <div className="text-4xl mb-4">👔</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">Dress Code</h3>
+                <p className="text-gray-700">Come as you are! We welcome casual and formal attire</p>
+              </div>
+              <div className="bg-white/80 p-6 rounded-lg border border-amber-300 shadow-lg">
+                <div className="text-4xl mb-4">👶</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">Children</h3>
+                <p className="text-gray-700">Nursery and children's programs available during services</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Events Section */}
+        <section id="events" className="min-h-screen flex items-center justify-center bg-[#fef3c7] px-4 py-20 relative overflow-hidden">
+          {/* Calendar Grid Background */}
+          <div className="absolute inset-0 opacity-10 bg-[#96d0ee]" />
+
+          <div className="max-w-5xl mx-auto relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center">Upcoming Events</h2>
+            <div className="space-y-6">
+              <div className="bg-white/90 p-6 rounded-lg border border-amber-300 shadow-lg flex flex-col md:flex-row gap-6">
+                <div className="md:w-32 flex-shrink-0">
+                  <div className="bg-amber-500 text-white rounded-lg p-4 text-center shadow-md">
+                    <div className="text-3xl font-bold">15</div>
+                    <div className="text-sm">MAR</div>
+                  </div>
+                </div>
+                <div className="flex-grow">
+                  <h3 className="text-2xl font-semibold text-gray-900 mb-2">Community Outreach Day</h3>
+                  <p className="text-gray-700 mb-2">Join us as we serve our local community with food distribution and prayer</p>
+                  <p className="text-amber-700 text-sm font-semibold">10:00 AM - 2:00 PM</p>
+                </div>
+              </div>
+              <div className="bg-white/90 p-6 rounded-lg border border-amber-300 shadow-lg flex flex-col md:flex-row gap-6">
+                <div className="md:w-32 flex-shrink-0">
+                  <div className="bg-amber-500 text-white rounded-lg p-4 text-center shadow-md">
+                    <div className="text-3xl font-bold">22</div>
+                    <div className="text-sm">MAR</div>
+                  </div>
+                </div>
+                <div className="flex-grow">
+                  <h3 className="text-2xl font-semibold text-gray-900 mb-2">Youth Group Night</h3>
+                  <p className="text-gray-700 mb-2">Games, worship, and fellowship for ages 12-25</p>
+                  <p className="text-amber-700 text-sm font-semibold">6:00 PM - 8:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Ministries Section */}
+        <section id="ministries" className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#fde68a] to-[#fef3c7] px-4 py-20 relative overflow-hidden">
+          {/* People/Community Circles */}
+          <div className="absolute inset-0 opacity-10 bg-[#e5c2c2]" />
+
+          <div className="max-w-6xl mx-auto relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center">Our Ministries</h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="bg-white/90 p-8 rounded-lg border border-amber-300 shadow-lg hover:shadow-xl transition-shadow">
+                <div className="text-5xl mb-4">📖</div>
+                <h3 className="text-2xl font-semibold text-gray-900 mb-3">Bible Study and Fellowship</h3>
+                <p className="text-gray-700 mb-4">Weekly gatherings to dive deep into Scripture and grow together</p>
+                <p className="text-amber-700 text-sm font-semibold">Wednesdays, 8:00 PM</p>
+              </div>
+              <div className="bg-white/90 p-8 rounded-lg border border-amber-300 shadow-lg hover:shadow-xl transition-shadow">
+                <div className="text-5xl mb-4">🎵</div>
+                <h3 className="text-2xl font-semibold text-gray-900 mb-3">Worship Team</h3>
+                <p className="text-gray-700 mb-4">Join our music ministry and lead the congregation in praise</p>
+                <p className="text-amber-700 text-sm font-semibold">Rehearsals Saturday, 5:00 PM</p>
+              </div>
+              <div className="bg-white/90 p-8 rounded-lg border border-amber-300 shadow-lg hover:shadow-xl transition-shadow">
+                <div className="text-5xl mb-4">🤝</div>
+                <h3 className="text-2xl font-semibold text-gray-900 mb-3">Community Care</h3>
+                <p className="text-gray-700 mb-4">Serving those in need through practical love and support</p>
+                <p className="text-amber-700 text-sm font-semibold">Various times</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Worship Section */}
+        <section id="worship" className="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
+          {/* Worship Stage Background */}
+          <div className="absolute inset-0 bg-gradient-to-b from-purple-200 via-pink-200 to-amber-100" />
+
+          {/* Light overlay */}
+          <div className="absolute inset-0 bg-white/10" />
+
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">Service Times</h2>
+            <p className="text-xl text-gray-800 mb-6">Join us for worship service every Sunday</p>
+            <p className="text-xl text-gray-800 mb-12">for worship with full band and engaging teaching</p>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="bg-white/90 p-8 rounded-lg border border-amber-400 shadow-lg">
+                <h3 className="text-3xl font-bold text-gray-900 mb-2">11:00 AM</h3>
+                <p className="text-gray-700">Sunday Morning Service</p>
+              </div>
+              <div className="bg-white/90 p-8 rounded-lg border border-amber-400 shadow-lg">
+                <h3 className="text-3xl font-bold text-gray-900 mb-2">Additional Services</h3>
+                <p className="text-gray-700">Contact us for more information</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Give Section */}
+        <section id="give" className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#fde68a] to-[#fef3c7] px-4 py-20 relative overflow-hidden">
+          {/* Hearts Background */}
+          <div className="absolute inset-0 opacity-10" />
+
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">Give</h2>
+            <p className="text-xl text-gray-800 mb-12">Your generosity helps us fulfill our mission and serve our community</p>
+            <div className="bg-white/90 p-8 rounded-lg border border-amber-300 shadow-lg max-w-2xl mx-auto">
+              <h3 className="text-2xl font-semibold text-gray-900 mb-6">Ways to Give</h3>
+              <div className="space-y-4 text-left">
+                <div className="flex items-start gap-4">
+                  <span className="text-2xl">💳</span>
+                  <div>
+                    <h4 className="text-lg font-semibold text-amber-700">Online Giving</h4>
+                    <p className="text-gray-700">Secure online donations through our website</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="text-2xl">📧</span>
+                  <div>
+                    <h4 className="text-lg font-semibold text-amber-700">Mail</h4>
+                    <p className="text-gray-700">Send checks to our church office</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="text-2xl">🏛️</span>
+                  <div>
+                    <h4 className="text-lg font-semibold text-amber-700">In Person</h4>
+                    <p className="text-gray-700">Give during Sunday services</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section id="contact" className="min-h-screen flex items-center justify-center bg-[#fef3c7] px-4 py-20 relative overflow-hidden">
+          {/* Map/Location Background */}
+          <div className="absolute inset-0 opacity-10" />
+
+          <div className="max-w-5xl mx-auto relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center">Get In Touch</h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="bg-white/90 p-8 rounded-lg border border-amber-300 shadow-lg">
+                <h3 className="text-2xl font-semibold text-amber-700 mb-6">Contact Information</h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <span className="text-xl">📍</span>
+                    <div>
+                      <p className="text-gray-900 font-semibold">Address</p>
+                      <p className="text-gray-700">31 Main Street,</p>
+                      <p className="text-gray-700">Sutton, MA 01590</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="text-xl">📞</span>
+                    <div>
+                      <p className="text-gray-900 font-semibold">Phone</p>
+                      <p className="text-gray-700">+1 (774) 276-1433</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="text-xl">✉️</span>
+                    <div>
+                      <p className="text-gray-900 font-semibold">Email</p>
+                      <p className="text-gray-700">info@stjohnanglican.org</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-white/90 p-8 rounded-lg border border-amber-300 shadow-lg">
+                <h3 className="text-2xl font-semibold text-amber-700 mb-6">Office Hours</h3>
+                <div className="space-y-3 text-gray-700">
+                  <div className="flex justify-between">
+                    <span>Monday - Friday</span>
+                    <span className="text-gray-900 font-semibold">9:00 AM - 4:00 PM</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Saturday - Sunday</span>
+                    <span className="text-gray-900 font-semibold"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-black text-gray-400 py-8 px-4">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <span className="text-2xl text-amber-400">✟</span>
+            <span className="text-white font-semibold">ST JOHN ANGLICAN</span>
+          </div>
+          <p className="text-sm">&copy; 2024 St John Anglican Church. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
